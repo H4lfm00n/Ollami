@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ollama Chat</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <div class="container mx-auto px-4 py-8 max-w-4xl">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-gray-800 mb-2">🤖 Ollama Chat</h1>
+            <p class="text-gray-600">Chat with your local AI models powered by Ollama</p>
+        </div>
+
+        <!-- Model Selection -->
+        <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+            <div class="flex flex-wrap items-center gap-4">
+                <label for="model-select" class="font-semibold text-gray-700">Model:</label>
+                <select id="model-select" class="px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    {% for model in models %}
+                        <option value="{{ model }}" {% if model == default_model %}selected{% endif %}>{{ model }}</option>
+                    {% endfor %}
+                </select>
+                <button id="refresh-models" class="px-4 py-2 bg-gray-500 text-white rounded-md hover:bg-gray-600 transition-colors">
+                    🔄 Refresh Models
+                </button>
+            </div>
+            
+            <!-- System Prompt -->
+            <div class="mt-4">
+                <label for="system-prompt" class="block font-semibold text-gray-700 mb-2">System Prompt (optional):</label>
+                <textarea id="system-prompt" rows="2" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Enter a system prompt to guide the model's behavior..."></textarea>
+            </div>
+        </div>
+
+        <!-- Chat Container -->
+        <div class="bg-white rounded-lg shadow-md overflow-hidden">
+            <div class="bg-gray-50 px-6 py-4 border-b">
+                <h2 class="text-lg font-semibold text-gray-800">Chat</h2>
+            </div>
+            
+            <!-- Messages Area -->
+            <div id="messages" class="h-96 overflow-y-auto p-6 space-y-4">
+                <div class="text-center text-gray-500">
+                    Start a conversation by typing a message below...
+                </div>
+            </div>
+            
+            <!-- Input Area -->
+            <div class="border-t p-6">
+                <div class="flex gap-4">
+                    <textarea id="message-input" rows="3" class="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none" placeholder="Type your message here..."></textarea>
+                    <button id="send-button" class="px-6 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 transition-colors self-end">
+                        Send
+                    </button>
+                </div>
+                <div class="flex justify-between items-center mt-2">
+                    <span class="text-sm text-gray-500">Press Ctrl+Enter to send</span>
+                    <button id="clear-chat" class="text-sm text-red-500 hover:text-red-700">Clear Chat</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Status -->
+        <div id="status" class="mt-4 text-center text-sm text-gray-600"></div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+</body>
+</html>
